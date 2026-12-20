@@ -1,0 +1,57 @@
+---
+import '../site.css';
+import Icon from '../components/Icon.astro';
+import theme from '../noir-theme.json';
+import { github } from '../releases';
+
+interface Props {
+  title: string;
+  description: string;
+  path: '/' | '/downloads/';
+}
+
+const { title, description, path } = Astro.props;
+const icon = '/images/oneforall.svg';
+const tokens = Object.entries(theme.colors)
+  .filter(([key]) => key !== 'light')
+  .map(([key, value]) => `--${key.replaceAll('_', '-')}: ${value}`)
+  .join('; ');
+---
+<!doctype html>
+<html lang="en" style={tokens}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={theme.colors.page} />
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="OneForAll Launcher home">
+          <img src={icon} width="36" height="36" alt="" />
+          <span>OneForAll<br />Launcher</span>
+        </a>
+        <div class="navigation">
+          <a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a>
+          <a href="/downloads/" aria-current={path === "/downloads/" ? "page" : undefined}>Downloads</a>
+          <a href={github + '/blob/main/docs/installation-troubleshooting.md'}>FAQ</a>
+          <a href="https://oneforall.tailbdaf19.ts.net:8443/">Account</a>
+          <span class="divider" aria-hidden="true"></span>
+          <a href="https://discord.gg/xByhcV7RwR"><Icon name="discord" size={18} />Discord</a>
+          <a href={github}><Icon name="github" size={18} />GitHub</a>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap footer">
+      <span>OneForAll Launcher</span>
+      <div><a href={github}>Source on GitHub</a><a href="/licenses/NOTICE.txt">Credits and licenses</a></div>
+    </footer>
+  </body>
+</html>

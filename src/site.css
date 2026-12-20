@@ -97,12 +97,6 @@ button:disabled { cursor: default; }
 .button.ghost:active { background: rgb(255 255 255 / 14.9%); }
 .button:disabled { opacity: .5; background: transparent; }
 .hero-actions .button { min-height: 44px; padding: 8px 24px; border-radius: 10px; font-size: 16px; font-weight: 500; }
-.all-downloads { display: inline-block; margin-top: 8px; padding: 6px; color: var(--text-secondary); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
-.installer-options { width: min(100%, 36rem); margin: 12px auto 0; color: var(--text-secondary); }
-.installer-options summary { cursor: pointer; font-size: 13px; width: fit-content; margin-inline: auto; padding: 5px; }
-.installer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-block: 9px; }
-.installer-links a { padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; }
-.installer-links .recommended { order: -1; border-color: var(--accent); }
 
 .demo { max-width: 60rem; margin-inline: auto; }
 .launcher { padding: clamp(16px, 4vw, 40px); border: 1px solid var(--border); border-radius: 12px; background: var(--page); }
@@ -224,4 +218,63 @@ button:disabled { cursor: default; }
   .account-select { gap: 6px; }
   .account-line { align-items: flex-start; flex-direction: column; gap: 2px; }
   .icon-button { width: 28px; }
+}
+
+.downloads { max-width: 960px; margin-inline: auto; padding-block: clamp(36px, 7vw, 72px) 42px; }
+.downloads-heading { text-align: center; margin-bottom: clamp(28px, 5vw, 48px); }
+.downloads-heading h1 { margin: 0; font-size: clamp(42px, 8vw, 72px); font-weight: 700; letter-spacing: -.055em; line-height: 1.12; }
+.downloads-heading p { margin: 16px 0 20px; color: var(--text-secondary); font-size: clamp(16px, 3vw, 22px); }
+.downloads-heading strong { color: var(--accent); font-weight: 600; }
+.release-links, .platform-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.release-links { justify-content: center; }
+.platform-links { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.platform-links a { padding: 5px 12px; color: var(--text-secondary); border-radius: 8px; background: var(--component); box-shadow: inset 0 0 0 1px var(--border); font-size: 14px; }
+.platform-links a:hover { color: var(--accent); }
+.download-platforms { display: grid; gap: 28px; margin-top: 22px; }
+.download-platform { scroll-margin-top: 16px; }
+.download-platform h2 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 27px); font-weight: 600; }
+.download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.download-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  min-height: 86px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--text);
+  background: var(--card);
+  text-align: left;
+}
+a.download-card:hover { border-color: var(--accent); color: var(--text); background: var(--component); }
+.download-icon { display: grid; place-items: center; flex: 0 0 54px; height: 54px; border-radius: 8px; background: var(--component); color: var(--accent); }
+.download-copy { display: grid; gap: 4px; min-width: 0; line-height: 1.28; }
+.download-copy span { color: var(--text-secondary); font-size: 12px; }
+.download-copy strong { font-size: 16px; font-weight: 600; }
+.download-card.unavailable { color: #888; border-color: #292929; cursor: not-allowed; }
+.download-card.unavailable .download-icon, .download-card.unavailable .download-copy span { color: #888; }
+.past-releases { margin: 26px 0 0; color: var(--text-secondary); font-size: 14px; }
+.past-releases a { text-decoration: underline; text-underline-offset: 3px; }
+.download-toast {
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 16px;
+  background: var(--component);
+  color: var(--text);
+  box-shadow: 0 6px 24px #0008;
+  pointer-events: none;
+  opacity: 1;
+}
+.download-toast:empty { padding: 0; border: 0; opacity: 0; }
+@media (max-width: 850px) {
+  .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .download-grid { grid-template-columns: 1fr; }
 }

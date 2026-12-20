@@ -1,74 +1,26 @@
 ---
-import '../site.css';
 import Accounts from '../components/Accounts.astro';
 import Icon from '../components/Icon.astro';
-import theme from '../noir-theme.json';
-import { fetchInstallers, github, latest } from '../releases';
-
-const installers = await fetchInstallers();
-const icon = '/images/oneforall.svg';
-const tokens = Object.entries(theme.colors)
-  .filter(([key]) => key !== 'light')
-  .map(([key, value]) => `--${key.replaceAll('_', '-')}: ${value}`)
-  .join('; ');
+import Site from '../layouts/Site.astro';
+import { github } from '../releases';
 ---
-<!doctype html>
-<html lang="en" style={tokens}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Download OneForAll Launcher, a OneClient fork with standalone offline accounts and support for OneForAll, Ely.by, and custom authentication servers." />
-    <meta name="theme-color" content={theme.colors.page} />
-    <link rel="icon" href={icon} type="image/svg+xml" />
-    <link rel="canonical" href="https://oneforalllauncher.github.io/" />
-    <title>OneForAll Launcher</title>
-  </head>
-  <body>
-    <header class="header">
-      <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="OneForAll Launcher home">
-          <img src={icon} width="36" height="36" alt="" />
-          <span>OneForAll<br />Launcher</span>
-        </a>
-        <div class="navigation">
-          <a href="/" aria-current="page">Home</a>
-          <a href={latest}>Downloads</a>
-          <a href={github + '/blob/main/docs/installation-troubleshooting.md'}>FAQ</a>
-          <a href="https://oneforall.tailbdaf19.ts.net:8443/">Account</a>
-          <span class="divider" aria-hidden="true"></span>
-          <a href="https://discord.gg/xByhcV7RwR"><Icon name="discord" size={18} />Discord</a>
-          <a href={github}><Icon name="github" size={18} />GitHub</a>
-        </div>
-      </nav>
-    </header>
-    <main class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
-        <img class="hero-mark" src={icon} width="110" height="110" alt="" />
-        <h1 id="hero-title">Download <span>OneForAll Launcher</span><span class="platform-title" id="platform-title" hidden></span></h1>
-        <p>OneForAll Launcher is a fork of OneClient that adds standalone offline accounts without requiring Microsoft sign-in, plus support for OneForAll, Ely.by, and custom authentication servers.</p>
-        <div class="hero-actions">
-          <a class="button primary" href={installers.length ? "#installers" : latest} id="platform-download"><Icon name="download-01" size={18} /><span>Download</span></a>
-          <a class="button" href={github}><Icon name="github" size={18} />View on GitHub</a>
-        </div>
-        {installers.length > 0 && (
-          <details class="installer-options" id="installers">
-            <summary>Choose an installer</summary>
-            <div class="installer-links">
-              {installers.map(installer => <a data-os={installer.os} href={installer.url}>{installer.label}</a>)}
-            </div>
-          </details>
-        )}
-        <a class="all-downloads" href={latest + '#assets'}>All downloads</a>
-      </section>
+<Site
+  title="OneForAll Launcher"
+  description="Download OneForAll Launcher, a OneClient fork with standalone offline accounts and support for OneForAll, Ely.by, and custom authentication servers."
+  path="/"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-mark" src="/images/oneforall.svg" width="110" height="110" alt="" />
+    <h1 id="hero-title">Download <span>OneForAll Launcher</span><span class="platform-title" id="platform-title" hidden></span></h1>
+    <p>OneForAll Launcher is a fork of OneClient that adds standalone offline accounts without requiring Microsoft sign-in, plus support for OneForAll, Ely.by, and custom authentication servers.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="/downloads/" id="platform-download"><Icon name="download-01" size={18} /><span>Download</span></a>
+      <a class="button" href={github}><Icon name="github" size={18} />View on GitHub</a>
+    </div>
+  </section>
 
-      <Accounts />
-    </main>
-    <footer class="wrap footer">
-      <span>OneForAll Launcher</span>
-      <div><a href={github}>Source on GitHub</a><a href="/licenses/NOTICE.txt">Credits and licenses</a></div>
-    </footer>
-    <script>
-      import '../scripts/home';
-    </script>
-  </body>
-</html>
+  <Accounts />
+  <script>
+    import '../scripts/home';
+  </script>
+</Site>

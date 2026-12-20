@@ -121,7 +121,8 @@ for (const account of accounts) {
   });
   account.row.querySelector('[data-action="proxy"]')?.addEventListener('click', () => openDialog(account, 'proxy'));
   account.row.querySelector('[data-action="remove"]')?.addEventListener('click', () => {
-    const remaining = accounts.find(entry => entry !== account && !entry.row.hidden);
+    const remaining = accounts.find(entry => entry !== account && !entry.row.hidden && entry.id === 'oneforall')
+      ?? accounts.find(entry => entry !== account && !entry.row.hidden);
     account.row.hidden = true;
     selectAccount(account === active ? remaining : active);
     const focus = remaining?.select ?? demo.querySelector<HTMLButtonElement>('[data-add]');

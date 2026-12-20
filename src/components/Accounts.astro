@@ -5,20 +5,21 @@ import offlineSkin from '../../.skins/liw.png?url';
 import customSkin from '../../.skins/codex.png?url';
 
 const profiles = [
-  { id: 'microsoft', name: 'liywy', provider: 'Microsoft', skin: '/images/liywy.png', still: 'liywy', refresh: true, rename: false },
-  { id: 'offline', name: 'Liw', provider: 'Offline', skin: offlineSkin, still: 'liw', refresh: false, rename: true },
-  { id: 'elyby', name: 'WholeLottaLiw', provider: 'Ely.by', skin: '/images/wholelottaliw.png', still: 'wholelottaliw', refresh: true, rename: false },
-  { id: 'oneforall', name: 'liwwyy', provider: 'OneForAll', skin: oneforallSkin, still: 'liwwyy', refresh: true, rename: true },
-  { id: 'custom', name: 'codex', provider: 'Custom', skin: customSkin, still: 'codex', refresh: true, rename: false },
-  { id: 'minecraft-token', name: 'liywy', provider: 'Minecraft Token', skin: '/images/liywy.png', still: 'liywy', refresh: false, rename: true },
+  { id: 'microsoft', uuid: 'ea0e9e55-8d49-4bb7-a0cc-b2e293a3ce6f', name: 'liywy', provider: 'Microsoft', skin: '/images/liywy.png', still: 'liywy', refresh: true, rename: false },
+  { id: 'offline', uuid: '7ed62dcb-01a2-3b32-b38c-7c61dc7f56b0', name: 'Liw', provider: 'Offline', skin: offlineSkin, still: 'liw', refresh: false, rename: true },
+  { id: 'elyby', uuid: 'f7572cc9-cbe4-4724-97d6-73a50ff1f3ff', name: 'WholeLottaLiw', provider: 'Ely.by', skin: '/images/wholelottaliw.png', still: 'wholelottaliw', refresh: true, rename: false },
+  { id: 'oneforall', uuid: 'a51b2be0-fc30-4fa6-98d9-fe3014ce4d12', name: 'liwwyy', provider: 'OneForAll', skin: oneforallSkin, still: 'liwwyy', refresh: true, rename: true },
+  { id: 'custom', uuid: 'bec07c90-1fee-5980-809f-f7e755fed653', name: 'codex', provider: 'Custom', skin: customSkin, still: 'codex', refresh: true, rename: false },
+  { id: 'minecraft-token', uuid: 'ef8355dc-9774-55c6-bfe9-7b0e6f6c28e5', name: 'liywy', provider: 'Minecraft Token', skin: '/images/liywy.png', still: 'liywy', refresh: false, rename: true },
 ];
-const initial = profiles[3];
+const initial = profiles.find(profile => profile.id === 'oneforall')!;
 const providers = [
   { id: 'microsoft', label: 'Add Microsoft', icon: 'globe-01', primary: true },
   { id: 'offline', label: 'Add offline', icon: 'offline' },
   { id: 'elyby', label: 'Add Ely.by', icon: 'elyby' },
   { id: 'oneforall', label: 'Add OneForAll', icon: 'one-for-all', primary: true },
   { id: 'custom', label: 'Add custom', icon: 'code-snippet-02' },
+  { id: 'minecraft-token', label: 'Add Minecraft Token', icon: 'key-01' },
 ];
 ---
 <section class="demo" aria-labelledby="demo-title">
@@ -54,7 +55,7 @@ const providers = [
 
     <h3 class="accounts-section">YOUR ACCOUNTS</h3>
     <ul class="account-list" aria-label="Your accounts">
-      {profiles.map((profile, index) => (
+      {profiles.map(profile => (
         <li class="account-row" data-profile={profile.id} data-skin={profile.skin}
             data-still={`/images/models/${profile.still}.png`} data-default={profile.id === initial.id}>
           <button class="account-select" type="button" aria-pressed={profile.id === initial.id}>
@@ -66,7 +67,7 @@ const providers = [
                 <strong class="account-name">{profile.name}</strong>
                 <span class="default-badge" hidden={profile.id !== initial.id}><Icon name="check-circle" size={12} />Default</span>
               </span>
-              <small><span class="account-provider">{profile.provider}</span> · <span class="account-id">{`00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`}</span></small>
+              <small><span class="account-provider">{profile.provider}</span> · <span class="account-id">{profile.uuid}</span></small>
             </span>
           </button>
           <div class="row-actions">

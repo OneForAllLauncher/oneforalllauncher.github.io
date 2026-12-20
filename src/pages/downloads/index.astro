@@ -1,0 +1,60 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import { fetchDownloads, github, installHelp } from '../../releases';
+
+const { version, releasePage, checksums, platforms } = await fetchDownloads();
+---
+<Site title="Downloads · OneForAll Launcher"
+      description="Download OneForAll Launcher for Windows, macOS, and Linux."
+      path="/downloads/">
+  <div class="downloads">
+    <header class="downloads-heading">
+      <h1>Downloads</h1>
+      {version ? <p>OneForAll Launcher <strong>{version}</strong></p>
+        : <p>Get the latest installers directly from GitHub.</p>}
+      <div class="release-links">
+        <a class="button" href={releasePage}><Icon name="github" />Release notes</a>
+        {checksums && <a class="button" href={checksums}><Icon name="check-circle" />SHA-256 checksums</a>}
+        <a class="button" href={installHelp}>Installation help</a>
+      </div>
+    </header>
+    <nav class="platform-links" aria-label="Download platforms">
+      {platforms.map(platform => <a href={'#' + platform.id}>{platform.label}</a>)}
+    </nav>
+    <div class="download-platforms" id="download-platforms">
+      {platforms.map(platform => (
+        <section class="download-platform" id={platform.id} aria-labelledby={platform.id + '-heading'}>
+          <h2 id={platform.id + '-heading'}>{platform.label}</h2>
+          <ul class="download-grid">
+            {platform.downloads.map(download => (
+              <li>
+                {download.url ? (
+                  <a class="download-card" href={download.url}>
+                    <span class="download-icon"><Icon name={download.icon} size={26} /></span>
+                    <span class="download-copy"><span>{download.details}</span><strong>{download.label}</strong></span>
+                  </a>
+                ) : download.soon ? (
+                  <button type="button" class="download-card unavailable" aria-disabled="true" data-download-soon title="soon™">
+                    <span class="download-icon"><Icon name={download.icon} size={26} /></span>
+                    <span class="download-copy"><span>{download.details}</span><strong>{download.label}</strong></span>
+                  </button>
+                ) : (
+                  <div class="download-card unavailable">
+                    <span class="download-icon"><Icon name={download.icon} size={26} /></span>
+                    <span class="download-copy"><span>{download.details} · {download.unavailable}</span><strong>{download.label}</strong></span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <p class="past-releases"><a href={github + '/releases'}>Browse all releases</a></p>
+  </div>
+  <div class="download-toast" id="download-toast" role="status" aria-live="polite"></div>
+  <script>
+    import '../../scripts/downloads';
+  </script>
+</Site>
