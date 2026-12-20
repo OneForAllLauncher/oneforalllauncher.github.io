@@ -1,0 +1,24 @@
+{
+  "name": "oneforall-launcher-website",
+  "version": "1.0.0",
+  "description": "Official website for OneForAllLauncher",
+  "scripts": {
+    "dev": "astro",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OneForAllLauncher/oneforalllauncher.github.io.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/OneForAllLauncher/oneforalllauncher.github.io/issues"
+  },
+  "homepage": "https://github.com/OneForAllLauncher/oneforalllauncher.github.io#readme",
+  "private": true,
+  "dependencies": {
+    "astro": "^7.5.2",
+    "skinview3d": "^3.4.2"
+  }
+}
