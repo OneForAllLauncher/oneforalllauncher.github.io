@@ -1,0 +1,17 @@
+{
+  "name": "Noir Night Violet Dark",
+  "radius_scale": 1.0,
+  "font": "Poppins",
+  "mono_font": "JetBrains Mono",
+  "colors": {
+    "light": false,
+    "page": "#000000",
+    "page_elevated": "#000000",
+    "card": "#0A0A0A",
+    "component": "#141414",
+    "border": "#333333",
+    "text": "#FFFFFF",
+    "text_secondary": "#C8C8C8",
+    "accent": "#B18CFF"
+  }
+}

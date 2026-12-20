@@ -1,0 +1,8 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 16 } = Astro.props;
+---
+<span class="launcher-icon" aria-hidden="true" style={`--icon: url("/icons/${name}.svg"); --icon-size: ${size}px`}></span>

@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import oneforallSkin from '../../.skins/liwwyy.png?url';
+import offlineSkin from '../../.skins/liw.png?url';
+import customSkin from '../../.skins/codex.png?url';
+
+const profiles = [
+  { id: 'microsoft', name: 'liywy', provider: 'Microsoft', skin: '/images/liywy.png', still: 'liywy', refresh: true, rename: false },
+  { id: 'offline', name: 'Liw', provider: 'Offline', skin: offlineSkin, still: 'liw', refresh: false, rename: true },
+  { id: 'elyby', name: 'WholeLottaLiw', provider: 'Ely.by', skin: '/images/wholelottaliw.png', still: 'wholelottaliw', refresh: true, rename: false },
+  { id: 'oneforall', name: 'liwwyy', provider: 'OneForAll', skin: oneforallSkin, still: 'liwwyy', refresh: true, rename: true },
+  { id: 'custom', name: 'codex', provider: 'Custom', skin: customSkin, still: 'codex', refresh: true, rename: false },
+  { id: 'minecraft-token', name: 'liywy', provider: 'Minecraft Token', skin: '/images/liywy.png', still: 'liywy', refresh: false, rename: true },
+];
+const initial = profiles[3];
+const providers = [
+  { id: 'microsoft', label: 'Add Microsoft', icon: 'globe-01', primary: true },
+  { id: 'offline', label: 'Add offline', icon: 'offline' },
+  { id: 'elyby', label: 'Add Ely.by', icon: 'elyby' },
+  { id: 'oneforall', label: 'Add OneForAll', icon: 'one-for-all', primary: true },
+  { id: 'custom', label: 'Add custom', icon: 'code-snippet-02' },
+];
+---
+<section class="demo" aria-labelledby="demo-title">
+  <div class="launcher" id="account-demo">
+    <div class="settings-title">
+      <h2 id="demo-title">Accounts</h2>
+    </div>
+
+    <div class="active-card">
+      <div class="preview">
+        <div class="model-frame" id="model-frame">
+          <img class="skin-still" id="skin-still" src={`/images/models/${initial.still}.png`} width="160" height="264" alt="" />
+          <canvas id="skin-canvas" width="160" height="264" aria-label="3D skin preview. Use arrow keys to rotate, plus and minus to zoom, and Home to reset." hidden></canvas>
+          <span id="no-model" hidden><Icon name="users-01" size={28} /></span>
+        </div>
+        <p id="rotate-hint">Drag to rotate</p>
+      </div>
+      <div class="account-info">
+        <div class="active-identity" aria-live="polite" aria-atomic="true">
+          <p class="active-label">ACTIVE ACCOUNT</p>
+          <p id="active-name">{initial.name}</p>
+          <p id="active-type">{initial.provider}</p>
+        </div>
+        <div class="providers" aria-label="Add an account">
+          {providers.map(provider => (
+            <button type="button" class:list={['button', { primary: provider.primary }]} data-add={provider.id}>
+              <Icon name={provider.icon} />{provider.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <h3 class="accounts-section">YOUR ACCOUNTS</h3>
+    <ul class="account-list" aria-label="Your accounts">
+      {profiles.map((profile, index) => (
+        <li class="account-row" data-profile={profile.id} data-skin={profile.skin}
+            data-still={`/images/models/${profile.still}.png`} data-default={profile.id === initial.id}>
+          <button class="account-select" type="button" aria-pressed={profile.id === initial.id}>
+            <span class="avatar" style={`--skin: url(${profile.skin})`} aria-hidden="true">
+              <span class="avatar-face"></span>
+            </span>
+            <span class="account-details">
+              <span class="account-line">
+                <strong class="account-name">{profile.name}</strong>
+                <span class="default-badge" hidden={profile.id !== initial.id}><Icon name="check-circle" size={12} />Default</span>
+              </span>
+              <small><span class="account-provider">{profile.provider}</span> · <span class="account-id">{`00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`}</span></small>
+            </span>
+          </button>
+          <div class="row-actions">
+            {profile.refresh && <button type="button" class="button ghost icon-button" data-action="refresh" title="Refresh this account" aria-label="Refresh this account"><Icon name="refresh-cw-01" size={18} /></button>}
+            <button type="button" class="button ghost icon-button" data-action="rename" disabled={!profile.rename} title="Edit" aria-label="Edit"><Icon name="pencil-01" size={18} /></button>
+            {profile.id === 'minecraft-token' && <button type="button" class="button ghost icon-button" data-action="proxy" title="Connection proxy" aria-label="Connection proxy"><Icon name="globe-02" size={18} /></button>}
+            <button type="button" class="button ghost icon-button" data-action="remove" title="Remove account" aria-label="Remove account"><Icon name="trash-01" size={18} /></button>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="accounts-empty" id="accounts-empty" hidden><Icon name="users-01" size={32} />No accounts yet. Add one above.</div>
+    <p class="sr-only" id="account-status" role="status"></p>
+
+    <dialog id="account-dialog" class="account-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <form id="account-form">
+        <h3 id="dialog-title"></h3>
+        <p id="dialog-description"></p>
+        <label id="dialog-field">Username
+          <input id="demo-username" name="username" autocomplete="off" pattern="[A-Za-z0-9_]{3,16}" maxlength="16" required />
+        </label>
+        <p id="offline-warning" hidden>Offline servers and worlds may treat this username as a different player. Your launcher wardrobe stays with this account.</p>
+        <div class="dialog-buttons">
+          <button class="button" type="button" id="cancel-dialog">Cancel</button>
+          <button class="button primary" type="submit" id="dialog-confirm">Add account</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+  <p class="demo-caption">Try the Account Manager. Choose one of the six sample profiles, then drag its skin to look around. Changes last until you reload the page.</p>
+</section>
+<script>
+  import '../scripts/accounts';
+</script>

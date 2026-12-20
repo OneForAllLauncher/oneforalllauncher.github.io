@@ -1,30 +1,24 @@
 ---
 import '../site.css';
-import oneforallSkin from '../../.skins/liwwyy.png?url';
-import offlineSkin from '../../.skins/liw.png?url';
-import customSkin from '../../.skins/codex.png?url';
-
+import Accounts from '../components/Accounts.astro';
+import Icon from '../components/Icon.astro';
+import theme from '../noir-theme.json';
 import { fetchInstallers, github, latest } from '../releases';
 
 const installers = await fetchInstallers();
 const icon = '/images/oneforall.svg';
-const profiles = [
-  { id: 'microsoft', name: 'liywy', type: 'Microsoft', skin: '/images/liywy.png', mark: '⊞' },
-  { id: 'oneforall', name: 'liwwyy', type: 'OneForAll', skin: oneforallSkin, mark: '✦' },
-  { id: 'elyby', name: 'WholeLottaLiw', type: 'Ely.by', skin: '/images/wholelottaliw.png', mark: '◇' },
-  { id: 'offline', name: 'Liw', type: 'Offline', skin: offlineSkin, mark: '◌' },
-  { id: 'microsoft-token', name: 'liywy', type: 'Microsoft Token', skin: '/images/liywy.png', mark: '⊞' },
-  { id: 'custom', name: 'codex', type: 'Custom', skin: customSkin, mark: '‹›' },
-];
-const initial = profiles[1];
+const tokens = Object.entries(theme.colors)
+  .filter(([key]) => key !== 'light')
+  .map(([key, value]) => `--${key.replaceAll('_', '-')}: ${value}`)
+  .join('; ');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" style={tokens}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Download OneForAll Launcher, a OneClient fork with standalone offline accounts and support for OneForAll, Ely.by, and custom authentication servers." />
-    <meta name="theme-color" content="#1e1e2e" />
+    <meta name="theme-color" content={theme.colors.page} />
     <link rel="icon" href={icon} type="image/svg+xml" />
     <link rel="canonical" href="https://oneforalllauncher.github.io/" />
     <title>OneForAll Launcher</title>
@@ -42,8 +36,8 @@ const initial = profiles[1];
           <a href={github + '/blob/main/docs/installation-troubleshooting.md'}>FAQ</a>
           <a href="https://oneforall.tailbdaf19.ts.net:8443/">Account</a>
           <span class="divider" aria-hidden="true"></span>
-          <a href="https://discord.gg/xByhcV7RwR">Discord</a>
-          <a href={github}>GitHub</a>
+          <a href="https://discord.gg/xByhcV7RwR"><Icon name="discord" size={18} />Discord</a>
+          <a href={github}><Icon name="github" size={18} />GitHub</a>
         </div>
       </nav>
     </header>
@@ -53,8 +47,8 @@ const initial = profiles[1];
         <h1 id="hero-title">Download <span>OneForAll Launcher</span><span class="platform-title" id="platform-title" hidden></span></h1>
         <p>OneForAll Launcher is a fork of OneClient that adds standalone offline accounts without requiring Microsoft sign-in, plus support for OneForAll, Ely.by, and custom authentication servers.</p>
         <div class="hero-actions">
-          <a class="button primary" href={installers.length ? "#installers" : latest} id="platform-download">Download</a>
-          <a class="button" href={github}>View on GitHub</a>
+          <a class="button primary" href={installers.length ? "#installers" : latest} id="platform-download"><Icon name="download-01" size={18} /><span>Download</span></a>
+          <a class="button" href={github}><Icon name="github" size={18} />View on GitHub</a>
         </div>
         {installers.length > 0 && (
           <details class="installer-options" id="installers">
@@ -67,62 +61,11 @@ const initial = profiles[1];
         <a class="all-downloads" href={latest + '#assets'}>All downloads</a>
       </section>
 
-      <section class="demo" aria-labelledby="demo-title">
-        <div class="launcher" id="account-demo">
-          <div class="window-bar">
-            <img src={icon} width="17" height="17" alt="" />
-            <span>OneForAll Launcher</span>
-          </div>
-          <div class="accounts">
-            <h2 id="demo-title">Accounts</h2>
-            <div class="active-card">
-              <div class="viewer" id="skin-preview" aria-label="Skin preview">
-                <div class="skin-pose" id="skin-pose" style={`--skin: url(${initial.skin})`} aria-hidden="true">
-                  <i class="head"></i><i class="torso"></i><i class="right-arm"></i><i class="left-arm"></i><i class="right-leg"></i><i class="left-leg"></i>
-                </div>
-                <canvas id="skin-canvas" width="148" height="172" aria-label="Interactive 3D skin preview" hidden></canvas>
-                <div class="view-actions" id="view-actions" hidden>
-                  <button type="button" id="turn-skin" aria-label="Rotate skin">↻</button>
-                  <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-                  <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-                  <button type="button" id="reset-skin" aria-label="Reset skin view">Reset</button>
-                </div>
-              </div>
-              <div class="account-info">
-                <p class="active-label">Active account</p>
-                <div class="active-identity" aria-live="polite" aria-atomic="true">
-                  <p id="active-name">{initial.name}</p>
-                  <p id="active-type">{initial.type}</p>
-                </div>
-                <div class="providers" aria-label="Choose an account type">
-                  {profiles.map(profile => (
-                    <button type="button" data-profile={profile.id} aria-pressed={profile.id === initial.id}>
-                      <span aria-hidden="true">{profile.mark}</span> {profile.type}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <ul class="account-list" aria-label="Demo accounts">
-              {profiles.map(profile => (
-                <li>
-                  <button class="account-row" type="button" data-profile={profile.id} data-name={profile.name}
-                    data-type={profile.type} data-skin={profile.skin} aria-pressed={profile.id === initial.id}>
-                    <span class="avatar" style={`--skin: url(${profile.skin})`} aria-hidden="true"></span>
-                    <span class="account-details"><strong>{profile.name}</strong><small>{profile.type}</small></span>
-                    <span class="selected-marker" aria-hidden="true">Active</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <p class="demo-caption">Try the Account Manager. Pick a profile to see how the launcher switches your active account, then drag the preview to see its skin from any angle.</p>
-      </section>
+      <Accounts />
     </main>
     <footer class="wrap footer">
       <span>OneForAll Launcher</span>
-      <a href={github}>Source on GitHub</a>
+      <div><a href={github}>Source on GitHub</a><a href="/licenses/NOTICE.txt">Credits and licenses</a></div>
     </footer>
     <script>
       import '../scripts/home';

@@ -1,0 +1,21 @@
+OneForAll Launcher website
+
+The Accounts preview adapts components and icons from OneForAllLauncher at
+b5348d3cbfb6393fd12b447f8f4aa6f726ba0f5c.
+Source: https://github.com/OneForAllLauncher/OneForAllLauncher/tree/b5348d3cbfb6393fd12b447f8f4aa6f726ba0f5c
+See launcher-attribution.md and GPL-3.0.txt. The OneForAll brand mark is supplied
+by the OneForAllLauncher project.
+
+The 3D preview uses Polyfrost plusrenderer v1.3.2 (247dc86ee5427e7bad1799c58326b8ce93cf0255).
+Renderer license: plusrenderer-GPL-3.0.txt.
+Corresponding renderer source and build scripts:
+https://github.com/Polyfrost/plusrenderer/tree/247dc86ee5427e7bad1799c58326b8ce93cf0255
+Release: https://github.com/Polyfrost/plusrenderer/releases/tag/v1.3.2
+Renderer tarball SHA-256: 194c19abb96bd106e2c2adeda18458ff1f06d81010b08a68e75b610f9af9a7ee
+WASM SHA-256: 5d6b4dd869bc31fd18046e0cb209462f34e719e87aed5bcb70cebf91675d5b2d
+
+Poppins is distributed under the SIL Open Font License. See Poppins-OFL.txt.
+Demo skin PNGs are supplied by the project or from the corresponding public
+Minecraft and Ely.by profiles.
+
+Website source: https://github.com/OneForAllLauncher/oneforalllauncher.github.io
