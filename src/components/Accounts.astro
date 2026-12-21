@@ -35,7 +35,9 @@ const providers = [
           <canvas id="skin-canvas" width="160" height="264" aria-label="3D skin preview. Use arrow keys to rotate, plus and minus to zoom, and Home to reset." hidden></canvas>
           <span id="no-model" hidden><Icon name="users-01" size={28} /></span>
         </div>
-        <p id="rotate-hint">Drag to rotate</p>
+        <p id="rotate-hint" hidden>Drag to rotate</p>
+        <button type="button" id="retry-preview" class="button ghost" hidden>Retry 3D preview</button>
+        <p id="preview-status" class="preview-status" role="status" hidden></p>
       </div>
       <div class="account-info">
         <div class="active-identity" aria-live="polite" aria-atomic="true">

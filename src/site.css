@@ -278,3 +278,12 @@ a.download-card:hover { border-color: var(--accent); color: var(--text); backgro
 @media (max-width: 520px) {
   .download-grid { grid-template-columns: 1fr; }
 }
+
+.preview-status {
+  max-width: 160px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-align: center;
+}
+#retry-preview { font-size: 12px; }

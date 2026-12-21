@@ -18,6 +18,8 @@ const frame = demo.querySelector<HTMLElement>('#model-frame')!;
 const canvas = demo.querySelector<HTMLCanvasElement>('#skin-canvas')!;
 const still = demo.querySelector<HTMLImageElement>('#skin-still')!;
 const noModel = demo.querySelector<HTMLElement>('#no-model')!;
+const retry = demo.querySelector<HTMLButtonElement>('#retry-preview')!;
+const previewStatus = demo.querySelector<HTMLElement>('#preview-status')!;
 const rotateHint = demo.querySelector<HTMLElement>('#rotate-hint')!;
 const status = demo.querySelector<HTMLElement>('#account-status')!;
 const empty = demo.querySelector<HTMLElement>('#accounts-empty')!;
@@ -59,14 +61,16 @@ async function showModel() {
     const texture = await getImage(active.skin);
     if (request !== selection) return;
     if (!viewer.show(texture)) {
-      showStill();
+      previewFailed();
       return;
     }
     canvas.tabIndex = 0;
     still.hidden = true;
     rotateHint.hidden = false;
+    retry.hidden = true;
+    previewStatus.hidden = true;
   } catch {
-    if (request === selection) showStill();
+    if (request === selection) previewFailed();
   }
 }
 
@@ -166,22 +170,44 @@ form.addEventListener('submit', event => {
   dialog.close();
 });
 
+function previewFailed() {
+  showStill();
+  if (!active) return;
+  retry.hidden = false;
+  previewStatus.textContent = '3D preview unavailable. Showing the skin still.';
+  previewStatus.hidden = false;
+}
+
+let loading = false;
 async function initViewer() {
+  if (loading) return;
+  loading = true;
+  retry.disabled = true;
   try {
-    const { createPlayerPreview } = await import('./player-preview');
-    viewer = await createPlayerPreview(canvas, available => {
-      if (available) void showModel();
-      else showStill();
-    });
+    if (!viewer) {
+      const { createPlayerPreview } = await import('./player-preview');
+      viewer = await createPlayerPreview(canvas, available => {
+        if (available) void showModel();
+        else previewFailed();
+      });
+    }
     await showModel();
   } catch {
-    showStill();
+    previewFailed();
+  } finally {
+    loading = false;
+    retry.disabled = false;
   }
 }
 
-const observer = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
+retry.addEventListener('click', () => void initViewer());
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    void initViewer();
+  }, { rootMargin: '120px' });
+  observer.observe(frame);
+} else {
   void initViewer();
-}, { rootMargin: '120px' });
-observer.observe(frame);
+}

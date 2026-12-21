@@ -26,6 +26,11 @@ const tokens = Object.entries(theme.colors)
     <meta name="theme-color" content={theme.colors.page} />
     <link rel="icon" href={icon} type="image/svg+xml" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OneForAll Launcher" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
     <title>{title}</title>
   </head>
   <body>
