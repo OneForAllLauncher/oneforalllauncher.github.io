@@ -1,9 +1,11 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/Icon.astro';
-import { fetchDownloads, github, installHelp } from '../../releases';
+import { fetchDownloads, github, installHelp, requireCompleteDownloads } from '../../releases.mts';
 
-const { version, releasePage, checksums, platforms } = await fetchDownloads();
+const { version, releasePage, checksums, platforms } = await (
+  process.env.GITHUB_ACTIONS === 'true' ? requireCompleteDownloads() : fetchDownloads()
+);
 ---
 <Site title="Downloads · OneForAll Launcher"
       description="Download OneForAll Launcher for Windows, macOS, and Linux."

@@ -3,8 +3,8 @@ export const github = 'https://github.com/' + repository;
 export const latest = github + '/releases/latest';
 export const installHelp = github + '/blob/main/docs/installation-troubleshooting.md';
 
-type ReleaseAsset = { name: string; browser_download_url: string; size: number };
-type Release = { tag_name: string; assets: ReleaseAsset[] };
+type ReleaseAsset = { name: string; browser_download_url: string; size: number; state: string };
+type Release = { tag_name: string; draft: boolean; prerelease: boolean; assets: ReleaseAsset[] };
 
 interface Download {
   label: string;
@@ -65,7 +65,9 @@ async function fetchRelease(): Promise<Release | undefined> {
     });
     if (!response.ok) return;
     const release = await response.json() as Release;
-    if (!release.tag_name.startsWith('oneforall-') || !Array.isArray(release.assets)) return;
+    if (release.draft !== false || release.prerelease !== false ||
+        !/^oneforall-\d+\.\d+\.\d+(?:\+[a-zA-Z0-9.-]+)?$/.test(release.tag_name) ||
+        !Array.isArray(release.assets)) return;
     return release;
   } catch {
     return;
@@ -79,7 +81,8 @@ export async function fetchDownloads() {
   const releasePage = tag ? `${github}/releases/tag/${tag}` : latest;
   const releaseDownloads = tag ? `${github}/releases/download/${tag}/` : undefined;
   const assets = release?.assets.filter(asset =>
-    releaseDownloads && asset.browser_download_url === releaseDownloads + encodeURIComponent(asset.name)
+    releaseDownloads && asset.state === 'uploaded' && asset.size > 0 &&
+    asset.browser_download_url === releaseDownloads + encodeURIComponent(asset.name)
   ) ?? [];
 
   return {
@@ -90,7 +93,7 @@ export async function fetchDownloads() {
       ...platform,
       downloads: platform.downloads.map(download => {
         const asset = download.suffix && assets.find(candidate =>
-          candidate.name.startsWith('OneForAllLauncher_') && candidate.name.endsWith('_' + download.suffix));
+          candidate.name === `OneForAllLauncher_${version?.replaceAll('+', '_')}_${download.suffix}`);
         return {
           ...download,
           url: asset ? asset.browser_download_url : download.url,
@@ -99,4 +102,17 @@ export async function fetchDownloads() {
       }),
     })),
   };
+}
+
+export async function requireCompleteDownloads() {
+  const downloads = await fetchDownloads();
+  if (!downloads.version) throw new Error('Could not verify the latest stable launcher release.');
+
+  const missing = downloads.platforms.flatMap(platform =>
+    platform.downloads.filter(item => item.suffix && !item.url).map(item => item.suffix));
+  if (!downloads.checksums) missing.push('SHA256SUMS.txt');
+  if (missing.length) {
+    throw new Error(`Release ${downloads.version} is incomplete. Missing: ${missing.join(', ')}`);
+  }
+  return downloads;
 }
